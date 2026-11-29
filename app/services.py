@@ -2,7 +2,7 @@
 from datetime import datetime
 from typing import Optional
 
-from fastapi import HTTPException, status, Query
+from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -89,18 +89,14 @@ async def delete_advertisement_service(
     await session.delete(advertisement)
     await session.commit()
 
-# def _advertisement_to_dict(obj: Advertisement) -> dict:
-#     return {c.key: getattr(obj, c.key) for c in class_mapper(Advertisement).columns}
-
-
 async def get_advertisement_list_service(
         session,
-        search: Optional[str] = Query(None, description="substring по heading и description, без учёта регистра"),
-        price__gte: Optional[float] = Query(None, ge=0, description="цена не меньше (ISO 8601)"),
-        price__lt: Optional[float] = Query(None, ge=0, description="цена не больше (ISO 8601)"),
-        author: Optional[str] = Query(None, description="точное совпадение по author"),
-        created_at__gte: Optional[datetime] = Query(None, description="создано не раньше (ISO 8601)"),
-        created_at__lt: Optional[datetime] = Query(None, description="создано раньше (ISO 8601)"),
+        search: Optional[str] = None,
+        price__gte: Optional[float] = None,
+        price__lt: Optional[float] = None,
+        author: Optional[str] = None,
+        created_at__gte: Optional[datetime] = None,
+        created_at__lt: Optional[datetime] = None,
 ):
     """Вернуть список объявлений, отфильтрованных по query-параметрам."""
     stmt = select(Advertisement)
@@ -108,7 +104,7 @@ async def get_advertisement_list_service(
     if search:
         pattern = f"%{search}%"
         stmt = stmt.where(
-            (Advertisement.heading.ilike(pattern)) | (Advertisement.description.ilike(pattern))
+            (Advertisement.title.ilike(pattern)) | (Advertisement.description.ilike(pattern))
         )
 
     if price__gte is not None:
