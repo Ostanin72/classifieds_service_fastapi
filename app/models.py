@@ -8,7 +8,7 @@ class Advertisement(Base):
     __tablename__ = "advertisements"
 
     id = Column(Integer, primary_key=True, index=True)
-    heading = Column(String(200), nullable=False)
+    title = Column(String(200), nullable=False)
     description = Column(String, nullable=False)
     price = Column(Float, nullable=False)
     author = Column(String, nullable=False)
@@ -24,7 +24,7 @@ class Advertisement(Base):
         """Словарь с основными полями ORM-объекта для API-ответов."""
         return {
             "id": self.id,
-            "heading": self.heading,
+            "title": self.title,
             "description": self.description,
             "price": self.price,
             "author": self.author,

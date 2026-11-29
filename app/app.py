@@ -81,7 +81,7 @@ async def delete_advertisement(
 )
 async def get_advertisement_list(
     session: SessionDep,
-    search: Optional[str] = Query(None, description="substring по heading и description"),
+    search: Optional[str] = Query(None, description="substring по title и description"),
     price__gte: Optional[float] = Query(None, ge=0, description="цена не меньше"),
     price__lt: Optional[float] = Query(None, ge=0, description="цена меньше"),
     author: Optional[str] = Query(None, description="точное совпадение по author"),

@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 class CreateAdvertisementRequest(BaseModel):
     """Схема запроса для создания объявления"""
-    heading: str
+    title: str
     description: str
     price: float
     author: str
@@ -21,7 +21,7 @@ class CreateAdvertisementResponse(BaseModel):
 class GetAdvertisementResponse(BaseModel):
     """Схема ответа при получении объявления"""
     id: int
-    heading: str
+    title: str
     description: str
     price: float
     author: str
@@ -30,7 +30,7 @@ class GetAdvertisementResponse(BaseModel):
 
 class UpdateAdvertisementRequest(BaseModel):
     """Схема запроса для изменения объявления"""
-    heading: Optional[str] = None
+    title: Optional[str] = None
     description: Optional[str]  = None
     price: Optional[float] = None
 
@@ -38,7 +38,7 @@ class UpdateAdvertisementRequest(BaseModel):
 class UpdateAdvertisementResponse(BaseModel):
     """Схема ответа при изменении объявления"""
     id: int
-    heading: str
+    title: str
     description: str
     price: float
     author: str
