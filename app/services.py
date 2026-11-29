@@ -7,7 +7,6 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from asyncpg.exceptions import UniqueViolationError
-from sqlalchemy.orm import class_mapper
 
 import schemas
 from models import Advertisement
@@ -28,7 +27,7 @@ async def add_advertisement_service(
     except IntegrityError as e:
         await session.rollback()
         # Проверка на ошибку нарушения уникальности (код 23505 PostgreSQL)
-        if isinstance(e.orig, UniqueViolationError) and e.orig == '23505':
+        if isinstance(e.orig, UniqueViolationError) and e.orig.pgcode == '23505':
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail=f'Posting {new_advertisement.id} already exists'
