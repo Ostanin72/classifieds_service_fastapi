@@ -47,7 +47,7 @@ async def get_advertisement_service(
     stmt = select(orm_model).where(orm_model.id == advertisement_id)
     result = await session.execute(stmt)
     advertisement = result.scalar_one_or_none()
-    if not advertisement:
+    if advertisement is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"{orm_model.__name__} with id {advertisement_id} not found"
@@ -90,7 +90,7 @@ async def delete_advertisement_service(
     await session.commit()
 
 async def get_advertisement_list_service(
-        session,
+        session:AsyncSession,
         search: Optional[str] = None,
         price__gte: Optional[float] = None,
         price__lt: Optional[float] = None,

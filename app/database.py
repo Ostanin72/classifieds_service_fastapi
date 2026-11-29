@@ -1,6 +1,12 @@
 # app/database.py
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
+from sqlalchemy.orm import DeclarativeBase
+
 from config import config
+
+
+class Base(DeclarativeBase):
+    """Базовый класс для всех моделей."""
 
 # Создание асинхронного движка
 engine = create_async_engine(config.DATABASE_URL, echo=True)
@@ -11,7 +17,3 @@ AsyncSessionLocal = async_sessionmaker(
     class_=AsyncSession,
     expire_on_commit=False
 )
-
-# Базовый класс для моделей
-from sqlalchemy.orm import declarative_base
-Base = declarative_base()
